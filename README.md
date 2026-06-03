@@ -29,13 +29,28 @@ different label, just add a keyword there — that file is the single source of 
 3. Configure `.env` (copy from `.env.example`). **You must set `SHOPIFY_SHOP`**
    to your real `*.myshopify.com` domain. The access token is already filled in.
 
-## Run
+## Run locally
 
 ```bash
 npm start
 ```
 
-The server listens on `http://localhost:3000`.
+The server listens on `http://localhost:3000` (fixed; no `PORT` env var).
+
+## Deploy to Vercel
+
+This is a plain Express app — Vercel auto-detects it (no `vercel.json`, no `api/`
+folder). `src/server.js` does `export default app`, which Vercel runs as a
+serverless function; the `app.listen()` call only runs for local `npm start`.
+
+1. In the Vercel project, set Environment Variables:
+   `SHOPIFY_SHOP`, `SHOPIFY_ACCESS_TOKEN`, `SHOPIFY_API_VERSION`.
+   (These come from `.env` locally; `.env` is gitignored and not deployed.)
+2. Deploy:
+   ```bash
+   vercel          # preview
+   vercel --prod   # production
+   ```
 
 ## Endpoint
 

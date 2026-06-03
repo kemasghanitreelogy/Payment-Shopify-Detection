@@ -4,7 +4,6 @@ import { toRecord, summarize, classifyOrder, paymentCode } from "./classify.js";
 
 const app = express();
 app.use(express.json());
-const PORT = process.env.PORT || 3000;
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
@@ -89,7 +88,16 @@ app.get("/api/orders/payment-methods", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Payment-detection API listening on http://localhost:${PORT}`);
-  console.log(`Try: http://localhost:${PORT}/api/orders/payment-methods?summary=true`);
-});
+// Vercel auto-detects this Express app from the default export and runs it as a
+// serverless function — no port needed there.
+export default app;
+
+// Local dev only: when run directly (`npm start`), listen on a fixed port.
+// This block is skipped on Vercel, which imports the default export instead.
+if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
+  const port = 3000;
+  app.listen(port, () => {
+    console.log(`Payment-detection API listening on http://localhost:${port}`);
+    console.log(`Try: http://localhost:${port}/api/orders/payment-methods?summary=true`);
+  });
+}
