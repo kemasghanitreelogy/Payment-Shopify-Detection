@@ -1,0 +1,17 @@
+{
+  "name": "payment-shopify-detection",
+  "version": "1.0.0",
+  "description": "API that classifies Shopify orders by payment path: third-party Xendit vs native Shopify Payments / Airwallex.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
